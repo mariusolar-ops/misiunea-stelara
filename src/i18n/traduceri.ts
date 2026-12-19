@@ -479,6 +479,8 @@ export const TRADUCERI: Record<string, [string, string, string, string]> = {
   "Târnăcop de cristal": ["Crystal pickaxe", "Pioche de cristal", "Pico de cristal", "Kristallspitzhacke"],
   "Urechi de iepuraș": ["Bunny ears", "Oreilles de lapin", "Orejas de conejo", "Hasenohren"],
   "Țopăit de iepuraș": ["Bunny hop", "Saut de lapin", "Saltito de conejo", "Hasenhüpfer"],
+  "Grafică": ["Graphics", "Graphismes", "Gráficos", "Grafik"],
+  "Frumoasă": ["Beautiful", "Belle", "Bonita", "Schön"],
   "Ușa cu trei butoane": ["The Three-Button Door", "La porte aux trois boutons", "La puerta de los tres botones", "Die Drei-Knopf-Tür"],
   "Apasă cele 3 butoane roșii ca să deschizi ușa!": ["Press the 3 red buttons to open the door!", "Appuie sur les 3 boutons rouges pour ouvrir la porte !", "¡Pulsa los 3 botones rojos para abrir la puerta!", "Drück die 3 roten Knöpfe, um die Tür zu öffnen!"],
   "Urcă scara până pe turn!": ["Climb the stairs up to the tower!", "Monte l'escalier jusqu'à la tour !", "¡Sube la escalera hasta la torre!", "Steig die Treppe zum Turm hinauf!"],

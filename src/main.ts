@@ -1,7 +1,11 @@
 // Punctul de pornire al jocului „Mihai: Misiunea Stelară”
 import './ui/stil.css';
+import { aplicaStilDesenAnimat } from './lume/StilDesen';
 import { Joc } from './joc/Joc';
 import { pregatesteSunetul, sunete } from './audio/Sunete';
+
+// stilul „desen animat” (umbre în trepte) – înainte să se deseneze ceva
+aplicaStilDesenAnimat();
 import { pornestePwa } from './pwa/Instalare';
 
 const canvas = document.getElementById('scena') as HTMLCanvasElement;

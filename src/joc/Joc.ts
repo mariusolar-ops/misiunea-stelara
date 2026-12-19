@@ -5,6 +5,7 @@ import { creeazaScena } from '../lume/Scena';
 import { Jucator } from './Jucator';
 import { Animal, areToateAnimalele, type TipAnimal } from './Animal';
 import { deschideCufarComplet } from './Cufere';
+import { cerDegrade, seteazaContur } from '../lume/StilDesen';
 import { arataCufar } from '../ui/AnimatieCufar';
 import { CameraUrmarire } from './CameraUrmarire';
 import { Nivel } from './Nivel';
@@ -98,7 +99,9 @@ export class Joc {
   private timpFps = 0;
 
   constructor(canvas: HTMLCanvasElement) {
-    this.grafica = creeazaScena(canvas);
+    const frumoasa = this.progres.setari.grafica !== 'rapida';
+    seteazaContur(frumoasa);
+    this.grafica = creeazaScena(canvas, frumoasa);
     this.jucator = new Jucator(this.grafica.scena);
     this.animal = new Animal(this.grafica.scena);
     this.animal.laSaritura = () => { if (this.stare === 'joaca') sunete.minge(); };
@@ -323,7 +326,7 @@ export class Joc {
     // camera de început a nivelului (ex. mai de sus la labirint)
     this.camera.inaltime = def.camera?.inaltime ?? 0.38;
     this.camera.distanta = def.camera?.distanta ?? 8;
-    (this.grafica.scena.background as THREE.Color).set(this.nivel.decor.fundal);
+    this.grafica.scena.background = cerDegrade(this.nivel.decor.fundal);
     this.cronometru = 0;
     this.hud.seteazaTimp(0);
     this.hud.seteazaMonede(0, this.nivel.tintaMonede);

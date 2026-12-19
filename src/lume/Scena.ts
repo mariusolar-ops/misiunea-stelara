@@ -3,16 +3,19 @@
 //  - fără umbre calculate (folosim o „pată” de umbră sub personaj)
 //  - materiale simple (Lambert / Basic)
 //  - rezoluție limitată pe ecranele foarte dense
+//  - margini netede (antialias), ca grafica să fie mai clară
 import * as THREE from 'three';
+import { cerDegrade } from './StilDesen';
 
-export function creeazaScena(canvas: HTMLCanvasElement) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+/** @param frumoasa grafica frumoasă (margini netede) sau rapidă (pentru telefoane mai slabe) */
+export function creeazaScena(canvas: HTMLCanvasElement, frumoasa = true) {
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: frumoasa, powerPreference: 'high-performance' });
   // Pe telefoane cu ecran foarte dens nu desenăm la rezoluția maximă – economisim mult
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.setSize(window.innerWidth, window.innerHeight);
 
   const scena = new THREE.Scene();
-  scena.background = new THREE.Color(0x0b0f2e);
+  scena.background = cerDegrade(0x0b0f2e);
 
   const camera = new THREE.PerspectiveCamera(65, window.innerWidth / window.innerHeight, 0.1, 1000);
 

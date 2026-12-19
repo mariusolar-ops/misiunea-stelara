@@ -2,6 +2,7 @@
 // Aleargă după personaj. Nu are fizică proprie – doar „plutește” lin spre un loc din spatele lui,
 // așa că nu cade niciodată și nu încurcă jocul.
 import * as THREE from 'three';
+import { adaugaContur } from '../lume/StilDesen';
 
 export type TipAnimal = 'caine' | 'pisica' | 'iepure' | 'capra' | 'zebra'
   | 'cal' | 'magar' | 'gaina' | 'soparla' | 'porc' | 'tigru' | 'girafa' | 'crocodil' | 'porumbel' | 'pinguin' | 'flamingo' | 'kiwi' | 'minge'
@@ -195,7 +196,7 @@ export class Animal {
 
   /** Schimbă animalul (sau culoarea lui) */
   schimba(tip: TipAnimal, culoare: number) {
-    this.obiect.traverse((o) => { if (o instanceof THREE.Mesh) (o.material as THREE.Material).dispose(); });
+    this.obiect.traverse((o) => { if (o instanceof THREE.Mesh && !o.userData.contur) (o.material as THREE.Material).dispose(); });
     this.obiect.clear();
     const retete: Record<TipAnimal, () => Model> = {
       caine: () => caine(culoare), pisica: () => pisica(culoare), iepure: () => iepure(culoare),
@@ -208,6 +209,7 @@ export class Animal {
     };
     this.model = (retete[tip] ?? retete.caine)();
     this.obiect.add(this.model.grup);
+    adaugaContur(this.model.grup, 0.018);
   }
 
   /** Locul unde vrea să stea: puțin în spatele și în dreapta personajului */

@@ -76,11 +76,13 @@ export interface Setari {
   camera: 'lenta' | 'normala' | 'rapida';
   /** Limba jocului */
   limba: Limba;
+  /** Grafica: „frumoasa” (margini netede, contururi) sau „rapida” (pentru telefoane mai slabe) */
+  grafica: 'frumoasa' | 'rapida';
 }
 
 export const SETARI_IMPLICITE: Setari = {
   volumEfecte: 80, volumMuzica: 50, muzica: true, joystick: 'stanga', marimeButoane: 'normale', camera: 'normala',
-  limba: limbaTelefonului(),
+  limba: limbaTelefonului(), grafica: 'frumoasa',
 };
 
 /** Un prieten din clasament: numele lui, cel mai bun timp și stelele pe fiecare nivel */

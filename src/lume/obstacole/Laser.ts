@@ -6,9 +6,12 @@ import { distantaLaSegment, type CorpObstacol, type EfectObstacol, type Obstacol
 import type { Punct } from '../../nivele/tipuri';
 
 const CUB = new THREE.BoxGeometry(1, 1, 1);
-const MAT_RAZA = new THREE.MeshBasicMaterial({ color: 0xff2a4a });
-const MAT_HALOU = new THREE.MeshBasicMaterial({ color: 0xff5a7a, transparent: true, opacity: 0.3, depthWrite: false });
-const MAT_EMITATOR = new THREE.MeshLambertMaterial({ color: 0x4a5070 });
+// raza strălucitoare (ca în filmele cu spioni): un miez aproape alb, o aură roșie
+// și o strălucire mai largă; aura și strălucirea „adună lumină” (blending aditiv), deci par că luminează
+const MAT_RAZA = new THREE.MeshBasicMaterial({ color: 0xfff0f2 });
+const MAT_HALOU = new THREE.MeshBasicMaterial({ color: 0xff2a4a, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending });
+const MAT_STRALUCIRE = new THREE.MeshBasicMaterial({ color: 0xff3a6a, transparent: true, opacity: 0.16, depthWrite: false, blending: THREE.AdditiveBlending });
+const MAT_EMITATOR = new THREE.MeshLambertMaterial({ color: 0x3a4060, emissive: 0x501020 });   // emițătorul are o lumină roșie
 const RAZA_LOVIRE = 0.42; // cât de aproape trebuie să fii de rază ca să te atingă (jumătate din personaj + raza)
 const AX_X = new THREE.Vector3(1, 0, 0);
 
@@ -38,15 +41,17 @@ class Raza {
   grup = new THREE.Group();
   private miez = new THREE.Mesh(CUB, MAT_RAZA);
   private halou = new THREE.Mesh(CUB, MAT_HALOU);
-  constructor() { this.grup.add(this.miez, this.halou); }
+  private stralucire = new THREE.Mesh(CUB, MAT_STRALUCIRE);
+  constructor() { this.grup.add(this.stralucire, this.halou, this.miez); }
   pune(a: THREE.Vector3, b: THREE.Vector3, opacitate = 1) {
     const dir = b.clone().sub(a);
     const lung = dir.length();
     this.grup.position.copy(a).addScaledVector(dir, 0.5);
     this.grup.quaternion.setFromUnitVectors(AX_X, dir.normalize());
-    this.miez.scale.set(lung, 0.07 * opacitate, 0.07 * opacitate);
-    this.halou.scale.set(lung, 0.24, 0.24);
-    this.halou.visible = opacitate > 0.5;
+    this.miez.scale.set(lung, 0.06 * opacitate, 0.06 * opacitate);
+    this.halou.scale.set(lung, 0.16, 0.16);
+    this.stralucire.scale.set(lung, 0.5, 0.5);
+    this.halou.visible = this.stralucire.visible = opacitate > 0.5;
   }
 }
 

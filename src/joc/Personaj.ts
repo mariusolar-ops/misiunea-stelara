@@ -3,6 +3,7 @@
 // Mâinile și picioarele au „încheietura” sus (umăr / șold), ca să se balanseze natural.
 import * as THREE from 'three';
 import type { Slot } from './Accesorii';
+import { adaugaContur } from '../lume/StilDesen';
 
 export interface CuloriPersonaj {
   piele: number;
@@ -78,7 +79,7 @@ export class Personaj {
     const AUR = 0xffc83a, AUR2 = 0xe0a020;
     const c = a.costumAur ? { ...culoriAlese, tricou: AUR, pantaloni: AUR2, pantofi: 0xfff0b0, detalii: 0xffffff } : culoriAlese;
     // golim tot ce era înainte (și eliberăm materialele)
-    this.corpGrup.traverse((o) => { if (o instanceof THREE.Mesh) (o.material as THREE.Material).dispose(); });
+    this.corpGrup.traverse((o) => { if (o instanceof THREE.Mesh && !o.userData.contur) (o.material as THREE.Material).dispose(); });
     this.corpGrup.clear();
     this.manaSt = new THREE.Group();
     this.manaDr = new THREE.Group();
@@ -107,11 +108,13 @@ export class Personaj {
       this.sloturi.cap, this.sloturi.fata, this.sloturi.spate, this.sloturi.umar, this.sloturi.corp);
     if (a.costumAur) {
       this.corpGrup.traverse((o) => {
-        if (!(o instanceof THREE.Mesh)) return;
+        if (!(o instanceof THREE.Mesh) || o.userData.contur) return;
         const m = o.material as THREE.MeshLambertMaterial;
         if (m.color.getHex() === AUR || m.color.getHex() === AUR2) m.emissive.set(0x5a3c00);
       });
     }
+    // conturul închis, ca la personajele din desene animate
+    adaugaContur(this.corpGrup);
   }
 
   private construiestePicioare(c: CuloriPersonaj, a: AspectPersonaj) {
@@ -230,10 +233,13 @@ export class Personaj {
     const f = new THREE.Group();
     f.position.set(0, 1.68, 0.262);
     for (const x of [-0.12, 0.12]) {
-      f.add(cub(0.13, 0.13, 0.01, 0xffffff, x, 0.03, 0));                  // albul ochiului
-      f.add(cub(0.07, 0.09, 0.012, 0x2b1a0e, x + 0.015, 0.02, 0.006));     // pupila
-      f.add(cub(0.025, 0.025, 0.014, 0xffffff, x + 0.03, 0.045, 0.012));   // sclipire
-      f.add(cub(0.13, 0.035, 0.012, 0x4a2a12, x, 0.135, 0.002));           // sprânceana
+      // ochi mari, ca în desenele animate: alb, irisul căprui, pupila și două sclipiri
+      f.add(cub(0.15, 0.17, 0.01, 0xffffff, x, 0.035, 0));                 // albul ochiului
+      f.add(cub(0.1, 0.13, 0.012, 0x7a4a22, x + 0.012, 0.025, 0.005));     // irisul
+      f.add(cub(0.06, 0.08, 0.014, 0x1a0f08, x + 0.014, 0.02, 0.008));     // pupila
+      f.add(cub(0.035, 0.035, 0.016, 0xffffff, x + 0.04, 0.06, 0.011));    // sclipirea mare
+      f.add(cub(0.018, 0.018, 0.016, 0xffffff, x - 0.015, -0.01, 0.011));  // sclipirea mică
+      f.add(cub(0.15, 0.035, 0.012, 0x4a2a12, x, 0.155, 0.002));           // sprânceana
       f.add(cub(0.07, 0.04, 0.008, 0xf29a9a, x * 1.45, -0.075, 0));        // obrajii
       if (gen === 'fata') {
         // gene: două cubulețe la colțul de sus al ochiului
@@ -299,7 +305,7 @@ export class Personaj {
   /** Pune un accesoriu într-un slot (sau îl golește, cu null) */
   puneAccesoriu(slot: Slot, obiect: THREE.Object3D | null) {
     this.sloturi[slot].clear();
-    if (obiect) this.sloturi[slot].add(obiect);
+    if (obiect) { this.sloturi[slot].add(obiect); adaugaContur(obiect, 0.016); }
   }
 
   /** Mantia flutură, flăcările rachetei pâlpâie, aripile bat */

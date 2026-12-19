@@ -48,6 +48,7 @@ export class EcranSetari {
           <div class="rand-setare"><span>Joystick</span><div class="bule">${optiuni('joystick', [['stanga', '⬅️ ' + t('În stânga')], ['dreapta', t('În dreapta') + ' ➡️']])}</div></div>
           <div class="rand-setare"><span>${t('Butoane')}</span><div class="bule">${optiuni('marimeButoane', [['mici', t('Mici')], ['normale', t('Normale')], ['mari', t('Mari')]])}</div></div>
           <div class="rand-setare"><span>${t('Cameră')}</span><div class="bule">${optiuni('camera', [['lenta', t('Lentă')], ['normala', t('Normală')], ['rapida', t('Rapidă')]])}</div></div>
+          <div class="rand-setare"><span>${t('Grafică')}</span><div class="bule">${optiuni('grafica', [['frumoasa', '✨ ' + t('Frumoasă')], ['rapida', '⚡ ' + t('Rapidă')]])}</div></div>
         </section>
         <section class="sectiune-setari lata">
           <h3>🌍 ${t('Limbă')}</h3>
@@ -79,6 +80,8 @@ export class EcranSetari {
         (s as unknown as Record<string, unknown>)[cheie] = v === 'true' ? true : v === 'false' ? false : v;
         aplicaSetari(s);
         salveaza(this.progres);
+        // grafica se schimbă doar dacă pornim jocul din nou (o fracțiune de secundă)
+        if (cheie === 'grafica') { location.reload(); return; }
         this.laSchimbare();
         sunete.click();
         this.arata();
